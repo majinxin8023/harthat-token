@@ -1,0 +1,37 @@
+{
+  "name": "jinxin-token",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "JinXinToken - 一个基于 Hardhat 的 ERC20 代币项目",
+  "scripts": {
+    "start": "npx hardhat node",
+    "deploy": "node scripts/deploy.js",
+    "deploy:token": "node scripts/deploy.js token",
+    "deploy:course": "node scripts/deploy.js course",
+    "deploy:sepolia": "node scripts/deploy-sepolia.js",
+    "test:token": "npx hardhat run scripts/test-token.js --network localhost",
+    "test": "npx hardhat test",
+    "compile": "npx hardhat compile",
+    "clean": "npx hardhat clean",
+    "update-address": "node scripts/update-test-address.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.0.0",
+    "@nomicfoundation/hardhat-ignition": "^3.0.1",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.0",
+    "@types/chai": "^4.3.20",
+    "@types/chai-as-promised": "^8.0.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.18.0",
+    "chai": "^5.3.3",
+    "dotenv": "^17.2.1",
+    "ethers": "^6.15.0",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.0.3",
+    "mocha": "^11.7.1",
+    "typescript": "~5.8.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0"
+  }
+}
