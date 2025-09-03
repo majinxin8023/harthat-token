@@ -112,6 +112,21 @@ async function main() {
     // 部署 CoursePlatform 合约
     console.log("\n🔨 正在部署 CoursePlatform 合约到 Sepolia...");
 
+    // 获取JXT代币合约地址（从环境变量或使用已知地址）
+    const jxtTokenAddress = process.env.JXT_TOKEN_ADDRESS;
+    if (!jxtTokenAddress) {
+      console.error("❌ 未找到JXT代币合约地址");
+      console.log("请确保 .env 文件包含以下变量:");
+      console.log("  JXT_TOKEN_ADDRESS=0x...");
+      console.log(
+        "\n💡 提示: 请先部署JXT代币合约，然后将其地址添加到环境变量中"
+      );
+      process.exit(1);
+    }
+
+    console.log("📋 课程平台配置:");
+    console.log("  JXT代币地址:", jxtTokenAddress);
+
     // 读取合约 ABI 和字节码
     const contractArtifact = await import(
       "../artifacts/contracts/CoursePlatform.sol/CoursePlatform.json",
@@ -125,10 +140,11 @@ async function main() {
     );
 
     // 估算 gas 费用
-    const estimatedGas = await factory.getDeployTransaction().gasLimit;
+    const estimatedGas = await factory.getDeployTransaction(jxtTokenAddress)
+      .gasLimit;
     console.log("⛽ 预估 Gas 用量:", estimatedGas?.toString() || "未知");
 
-    contract = await factory.deploy();
+    contract = await factory.deploy(jxtTokenAddress);
 
     console.log("📤 交易已提交，等待确认...");
     console.log("🔗 交易哈希:", contract.deploymentTransaction()?.hash);
@@ -239,7 +255,9 @@ async function main() {
       `  npx hardhat verify --network sepolia ${contractAddress} "JinXinToken" "JXT" 18 1000000 1000`
     );
   } else {
-    console.log(`  npx hardhat verify --network sepolia ${contractAddress}`);
+    console.log(
+      `  npx hardhat verify --network sepolia ${contractAddress} "${jxtTokenAddress}"`
+    );
   }
 
   console.log("\n" + "=".repeat(60));

@@ -1,11 +1,12 @@
 import type { HardhatUserConfig } from "hardhat/config";
 
 import "@nomicfoundation/hardhat-ethers";
+import "@nomicfoundation/hardhat-verify";
 import { configVariable } from "hardhat/config";
-
 const config: HardhatUserConfig = {
   solidity: {
     version: "0.8.28",
+
     settings: {
       optimizer: {
         enabled: true,
@@ -34,6 +35,11 @@ const config: HardhatUserConfig = {
       accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
     },
   },
-};
+  etherscan: {
+    apiKey: {
+      sepolia: configVariable("ETHERSCAN_API_KEY"),
+    },
+  },
+} as any;
 
 export default config;
